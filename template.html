@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width">
 <title>[##_page_title_##]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
 <script src="//t1.daumcdn.net/tistory_admin/lib/jquery/jquery-1.12.4.min.js"></script>
 <style type="text/css">
@@ -32,6 +35,10 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5006269656255106"
      crossorigin="anonymous"></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
 </head>
 <body id="[##_body_id_##]" class="<s_if_var_layout-aside>[##_var_layout-aside_##]</s_if_var_layout-aside><s_if_var_list-type> [##_var_list-type_##]</s_if_var_list-type><s_if_var_view-more> [##_var_view-more_##]</s_if_var_view-more><s_not_var_promotion-mobile-view> promotion-mobile-hide</s_not_var_promotion-mobile-view>">
@@ -666,5 +673,43 @@
 </div>
 </s_t3>
 <script src="./images/script.js"></script>
+<script>
+// highlight.js 초기화 및 코드 복사 버튼
+document.addEventListener('DOMContentLoaded', function() {
+    // 구문 강조 적용
+    document.querySelectorAll('.entry-content pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+
+    // h2 텍스트 폭만큼 블루 언더라인
+    document.querySelectorAll('.entry-content h2').forEach(function(h2) {
+        var span = document.createElement('span');
+        span.className = 'h2-underline';
+        var measure = document.createElement('span');
+        measure.style.cssText = 'visibility:hidden;position:absolute;white-space:nowrap;font:inherit';
+        measure.textContent = h2.textContent;
+        h2.appendChild(measure);
+        span.style.width = measure.offsetWidth + 'px';
+        h2.removeChild(measure);
+        h2.appendChild(span);
+    });
+
+    // 코드 복사 버튼 추가
+    document.querySelectorAll('.entry-content pre').forEach(function(pre) {
+        var btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', function() {
+            var code = pre.querySelector('code');
+            var text = code ? code.textContent : pre.textContent;
+            navigator.clipboard.writeText(text).then(function() {
+                btn.textContent = 'Copied!';
+                setTimeout(function() { btn.textContent = 'Copy'; }, 2000);
+            });
+        });
+        pre.appendChild(btn);
+    });
+});
+</script>
 </body>
 </html>
